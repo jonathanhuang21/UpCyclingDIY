@@ -4,6 +4,7 @@ export interface ProjectStep {
   minutes: number;
   tip: string;
   image?: ReturnType<typeof require>;
+  video?: ReturnType<typeof require>;
 }
 
 export interface CategoryProjectItem {
@@ -37,29 +38,49 @@ export const PROJECTS_BY_CATEGORY: Record<string, CategoryProjectItem[]> = {
       image: require('../../assets/images/frame1/inspirasi.png'),
       about: 'Ubah kardus bekas menjadi tempat penyimpanan alat tulis dan perlengkapan meja yang rapi.',
       materials: ['Kardus bekas tebal', 'Gunting atau cutter', 'Lem & kertas kado'],
-      steps: [
-        {
-          title: 'Potong Pola Kardus',
-          body: 'Ukur dan potong kardus menjadi bagian alas serta sekat penyimpan sesuai kebutuhan meja.',
-          minutes: 10,
-          tip: 'Gunakan penggaris besi saat memotong agar tepi kardus lurus dan rapi.',
-          image: require('../../assets/images/frame1/kardus.png'),
-        },
-        {
-          title: 'Rakit & Rekatkan Sekat',
-          body: 'Satukan bagian dinding dan sekat menggunakan lem hingga membentuk ruang penyimpanan.',
-          minutes: 10,
-          tip: 'Tahan beberapa detik agar lem merekat kuat sebelum memasang sekat berikutnya.',
-          image: require('../../assets/images/frame1/inspirasi.png'),
-        },
-        {
-          title: 'Lapisi & Rapikan Tepi',
-          body: 'Bungkus bagian luar organizer dengan kertas kado atau sisa kertas motif agar terlihat estetik.',
-          minutes: 10,
-          tip: 'Lipat sudut kertas dengan rapi ke bagian dalam agar tidak mudah terkelupas.',
-          image: require('../../assets/images/frame1/inspirasi.png'),
-        },
-      ],
+      
+steps: [
+  {
+    title: 'Menyiapkan Kardus Bekas',
+    body: 'Siapkan kardus bekas yang akan digunakan sebagai bahan utama Organizer Desk. Pastikan kondisinya bersih dan kering.',
+    minutes: 3,
+    tip: 'Pilih kardus yang masih kokoh agar organizer dapat digunakan dengan baik.',
+    image: require('../../assets/images/frame1/kardus.png'),
+    video: require('../../assets/videos/kardus-organizer/step 1 - demo.mp4'),
+  },
+  {
+    title: 'Mengukur Kardus',
+    body: 'Perhatikan ukuran panjang, lebar, dan tinggi kardus. Sesuaikan ukuran dengan kebutuhan tempat penyimpanan.',
+    minutes: 4,
+    tip: 'Catat ukuran terlebih dahulu supaya pembagian ruang lebih rapi.',
+    image: require('../../assets/images/frame1/kardus.png'),
+    video: require('../../assets/videos/kardus-organizer/step 2 - demo.mp4'),
+  },
+  {
+    title: 'Membuat Bagian Sekat',
+    body: 'Siapkan bagian-bagian kardus tambahan untuk membentuk beberapa ruang penyimpanan di dalam organizer.',
+    minutes: 5,
+    tip: 'Sesuaikan tinggi sekat dengan ukuran kardus utama.',
+    image: require('../../assets/images/frame1/kardus.png'),
+    video: require('../../assets/videos/kardus-organizer/step 3 - demo.mp4'),
+  },
+  {
+    title: 'Memasang Sekat Organizer',
+    body: 'Tempatkan bagian sekat pada posisi yang sudah direncanakan hingga terbentuk beberapa kompartemen.',
+    minutes: 5,
+    tip: 'Pastikan sekat terpasang dengan kuat dan tidak mudah bergeser.',
+    image: require('../../assets/images/frame1/kardus.png'),
+    video: require('../../assets/videos/kardus-organizer/step 4 - demo.mp4'),
+  },
+  {
+    title: 'Finishing Organizer Desk',
+    body: 'Periksa kembali seluruh bagian organizer. Pastikan pembagian ruang sudah rapi dan siap digunakan untuk menyimpan perlengkapan meja.',
+    minutes: 3,
+    tip: 'Rapikan bagian akhir agar organizer terlihat lebih menarik.',
+    image: require('../../assets/images/frame1/inspirasi.png'),
+    video: require('../../assets/videos/kardus-organizer/step 5 - demo.mp4'),
+  },
+],
     },
     {
       id: 'kardus-2',

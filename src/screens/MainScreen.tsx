@@ -15,6 +15,7 @@ import SearchScreen from './SearchScreen';
 import MyCreationsScreen from './MyCreationsScreen';
 import ShowcaseScreen from './ShowcaseScreen';
 import ProfileScreen from './ProfileScreen';
+import NotificationScreen from './NotificationScreen';
 
 type TabType = 'home' | 'search' | 'creations' | 'showcase';
 
@@ -46,13 +47,23 @@ export default function MainScreen({
 }: MainScreenProps) {
   const [activeTab, setActiveTab] = useState<TabType>(initialTab);
   const [showProfile, setShowProfile] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
 
   useEffect(() => {
     setActiveTab(initialTab);
     setShowProfile(false);
+    setShowNotifications(false);
+
   }, [initialTab]);
 
   const renderContent = () => {
+    if (showNotifications) {
+  return (
+    <NotificationScreen
+      onBack={() => setShowNotifications(false)}
+    />
+  );
+}
     if (showProfile) {
       return (
         <ProfileScreen
@@ -61,11 +72,13 @@ export default function MainScreen({
         />
       );
     }
+    
     switch (activeTab) {
       case 'home':
         return (
           <HomeScreen
             onProfilePress={() => setShowProfile(true)}
+            onNotificationsPress={() => setShowNotifications(true)}
             onLogoutSuccess={onLogoutSuccess}
             onCategoryPress={onCategoryPress}
             onSelectProject={onSelectProject}
@@ -89,7 +102,7 @@ export default function MainScreen({
         {renderContent()}
       </View>
 
-      {!showProfile && (
+      {!showProfile && !showNotifications && (
         <View style={styles.bottomNavWrapper}>
           <View style={styles.bottomNav}>
             {NAV_ITEMS.map((item) => {

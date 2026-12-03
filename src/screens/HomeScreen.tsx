@@ -23,6 +23,7 @@ import { loadUserFavorites, saveUserFavorites } from '../services/favoritesServi
 
 interface HomeScreenProps {
   onProfilePress?: () => void;
+  onNotificationsPress?: () => void;
   onLogoutSuccess?: () => void;
   onCategoryPress?: (categoryName: string) => void;
   onSelectProject?: (project: CategoryProjectItem) => void;
@@ -138,10 +139,12 @@ function Header({
   userName,
   totalExp,
   onProfilePress,
+  onNotificationsPress,
 }: {
   userName: string;
   totalExp: number;
   onProfilePress?: () => void;
+  onNotificationsPress?: () => void;
 }) {
   return (
     <View style={styles.headerContainer}>
@@ -167,10 +170,19 @@ function Header({
         </View>
 
         {/* Notification bell */}
-        <TouchableOpacity style={styles.notifButton}>
-          <Ionicons name="notifications" size={22} color="#444" />
-          <View style={styles.notifDot} />
-        </TouchableOpacity>
+<TouchableOpacity
+  style={styles.notifButton}
+  onPress={onNotificationsPress}
+  activeOpacity={0.8}
+>
+  <Ionicons
+    name="notifications"
+    size={22}
+    color="#444"
+  />
+
+  <View style={styles.notifDot} />
+</TouchableOpacity>
 
         {/* Profile avatar (clickable) */}
         <TouchableOpacity
@@ -402,6 +414,7 @@ function InspirationCard({
 
 export default function HomeScreen({
   onProfilePress,
+  onNotificationsPress,
   onCategoryPress,
   onSelectProject,
   onSeeAllPress,
@@ -486,7 +499,12 @@ export default function HomeScreen({
       showsVerticalScrollIndicator={false}
       contentContainerStyle={styles.scrollContent}
     >
-      <Header userName={userName} totalExp={totalExp} onProfilePress={onProfilePress} />
+      <Header
+  userName={userName}
+  totalExp={totalExp}
+  onProfilePress={onProfilePress}
+  onNotificationsPress={onNotificationsPress}
+/>
       <WeeklyChallengeBanner onCategoryPress={onCategoryPress} />
 
       <SectionHeader

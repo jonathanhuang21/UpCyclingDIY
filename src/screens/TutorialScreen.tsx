@@ -10,13 +10,32 @@ import {
 } from 'react-native';
 import { stepImage } from '../data/guides';
 import { CategoryProjectItem, getProjectById } from '../data/categoriesData';
+import { VideoView, useVideoPlayer } from 'expo-video';
 
 type Props = {
   project?: CategoryProjectItem | null;
   onBack: () => void;
   onFinish: () => void;
 };
+function TutorialVideo({
+  source,
+}: {
+  source: ReturnType<typeof require>;
+}) {
+  const player = useVideoPlayer(source);
 
+  return (
+<VideoView
+  player={player}
+  style={styles.stepVideo}
+  nativeControls
+  contentFit="contain"
+  fullscreenOptions={{
+    enable: true,
+  }}
+/>
+);
+}
 export default function TutorialScreen({ project, onBack, onFinish }: Props) {
   const activeProject = project ?? getProjectById();
   const [step, setStep] = useState(0);
@@ -59,23 +78,26 @@ export default function TutorialScreen({ project, onBack, onFinish }: Props) {
           ))}
         </View>
 
-        <View style={styles.imageWrap}>
-          <Image
-            source={current.image ?? activeProject.image ?? stepImage}
-            style={styles.stepImage}
-            resizeMode="cover"
-          />
+        <View style={styles.videoWrap}>
+  {current.video ? (
+    <TutorialVideo
+      key={`${activeProject.id}-${safeIndex}`}
+      source={current.video}
+    />
+  ) : (
+    <Image
+      source={current.image ?? activeProject.image ?? stepImage}
+      style={styles.stepImage}
+      resizeMode="cover"
+    />
+  )}
 
-          <View style={styles.playOverlay} pointerEvents="none">
-            <View style={styles.playCircle}>
-              <Text style={styles.playIcon}>▶</Text>
-            </View>
-          </View>
-
-          <View style={styles.timeBadge}>
-            <Text style={styles.timeText}>⏱ ± {current.minutes} menit</Text>
-          </View>
-        </View>
+  <View style={styles.timeBadge}>
+    <Text style={styles.timeText}>
+      ⏱ ± {current.minutes} menit
+    </Text>
+  </View>
+</View>
 
         <View style={styles.stepCard}>
           <Text style={styles.stepTitle}>
@@ -178,4 +200,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   nextText: { fontSize: 14, color: '#FFF', fontWeight: '600' },
+  videoWrap: {
+  width: '100%',
+  height: 220,
+  backgroundColor: '#000000',
+  borderRadius: 16,
+  overflow: 'hidden',
+  marginBottom: 14,
+},
+
+stepVideo: {
+  width: '100%',
+  height: '100%',
+},
+
+
 });
